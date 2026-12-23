@@ -18,6 +18,7 @@
     "listens": [
       "devto:draft",
       "devto:published",
+      "devto:milestone",
       "buffer:failed"
     ],
     "contributes": {
@@ -37,6 +38,7 @@
             "Off",
             "Article published",
             "Draft sent to Dev.to",
+            "Article passed a views milestone",
             "Buffer post failed"
           ],
           "default": "Off"
@@ -80,6 +82,7 @@
             "Off",
             "Article published",
             "Draft sent to Dev.to",
+            "Article passed a views milestone",
             "Buffer post failed"
           ],
           "default": "Off"
@@ -120,6 +123,7 @@
             "Off",
             "Article published",
             "Draft sent to Dev.to",
+            "Article passed a views milestone",
             "Buffer post failed"
           ],
           "default": "Off"
@@ -158,7 +162,7 @@
   "downloads": {
     "darwin/arm64": {
       "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.webhook-v0.1.0/relay-webhook-darwin-arm64",
-      "sha256": "bd51ef92295525b8225159a343c14e61fe17ad3345689153464dfbda34a241d0"
+      "sha256": "5bc3956d49b7793f561fb953d7564481d931bc68ab07a677d71de9a94f30ab07"
     }
   },
   "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/webhook"

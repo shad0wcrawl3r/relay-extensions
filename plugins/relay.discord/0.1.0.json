@@ -26,7 +26,8 @@
       }
     ],
     "listens": [
-      "devto:published"
+      "devto:published",
+      "devto:milestone"
     ],
     "contributes": {
       "commands": [
@@ -67,7 +68,8 @@
           "kind": "choice",
           "choices": [
             "Off",
-            "Articles when published"
+            "Articles when published",
+            "Articles when published, and their views milestones"
           ],
           "default": "Off"
         }
@@ -77,7 +79,7 @@
   "downloads": {
     "darwin/arm64": {
       "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.discord-v0.1.0/relay-discord-darwin-arm64",
-      "sha256": "6086c59e3521d1893c74e8383d7a4fc1ca7fffb1a31f58775e9eec96d7f30e2d"
+      "sha256": "b9a099f2fd2d35e258585c1a860c6a96600594310ee6c6aa9c15ce0dcd3f5d47"
     }
   },
   "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/discord"
