@@ -1,0 +1,29 @@
+{
+  "manifest": {
+    "id": "relay.calendar",
+    "name": "Calendar",
+    "publisher": "Relay",
+    "version": "0.1.0",
+    "min_relay": "0.0.0",
+    "exec": "relay-calendar",
+    "legacy_core": false,
+    "services": [
+      "CalendarService"
+    ],
+    "permissions": [
+      "calendar",
+      "vault",
+      "logs"
+    ],
+    "provides": [
+      "calendar-events"
+    ]
+  },
+  "downloads": {
+    "darwin/arm64": {
+      "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.calendar-v0.1.0/relay-calendar-darwin-arm64",
+      "sha256": "7f8a5d92643b499e452c90e5293dc9cf9f699b79d55c28ae2dbef45e3682b139"
+    }
+  },
+  "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/calendar"
+}
