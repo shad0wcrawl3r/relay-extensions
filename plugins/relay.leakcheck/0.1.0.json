@@ -1,0 +1,21 @@
+{
+  "manifest": {
+    "id": "relay.leakcheck",
+    "name": "Leak check",
+    "publisher": "Relay",
+    "version": "0.1.0",
+    "min_relay": "0.1.4",
+    "exec": "relay-leakcheck",
+    "services": [
+      "LeakCheckService"
+    ],
+    "permissions": []
+  },
+  "downloads": {
+    "darwin/arm64": {
+      "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.leakcheck-v0.1.0/relay-leakcheck-darwin-arm64",
+      "sha256": "4b8816a67cb45f135128c825fd17aa05db233e54a865d8700a74da0ba64c588b"
+    }
+  },
+  "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/leakcheck"
+}
