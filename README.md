@@ -35,7 +35,8 @@ The checks on every pull request:
 
 After merging, CI builds `index.json` with a sequence number one higher than the last, signs it
 with Relay's index key (minisign 2, SLH-DSA: a post-quantum signature) as `index.json.minisig`
-and publishes both to GitHub Pages. Relay checks the
+and pushes both to this repo's `index` branch. Relay's site checks the signature again and serves
+them at `https://relay.shadowcrawler.dev/extensions/`. Relay checks the
 signature, refuses an index older than one it has seen, and checks each download's hash
 before installing and the installed file's before each launch.
 
@@ -44,8 +45,8 @@ before installing and the installed file's before each launch.
 With minisign 2:
 
 ```sh
-curl -fsSLO https://ashwinbelbase.com.np/relay-extensions/index.json
-curl -fsSLO https://ashwinbelbase.com.np/relay-extensions/index.json.minisig
+curl -fsSLO https://relay.shadowcrawler.dev/extensions/index.json
+curl -fsSLO https://relay.shadowcrawler.dev/extensions/index.json.minisig
 minisign -V -m index.json -x index.json.minisig -p relay-index.pub
 ```
 
@@ -56,7 +57,9 @@ minisign -V -m index.json -x index.json.minisig -p relay-index.pub
 - Secrets: `INDEX_SECRET_KEY`, the minisign secret key file's contents. The key has no password,
   so `INDEX_KEY_PASSWORD` stays unset. The public key is built into Relay
   (`native/src/plugin_store.rs`, `INDEX_KEY`).
-- Pages: Settings → Pages → Source: GitHub Actions.
+- `RELAY_SITE_TOKEN` (optional): a fine-grained token for the Relay repo with Actions: read and
+  write, so publishing redeploys the site at once. Without it the site takes the new index at its
+  next deploy.
 - `RELAY_REF` in the workflows is the Relay branch the checks are built from.
 
 ## Running the checks locally

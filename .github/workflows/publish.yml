@@ -1,4 +1,7 @@
-# After a merge: the next index, signed, on Pages.
+# After a merge: the next index, signed, pushed to the `index` branch. The
+# Relay site (relay.shadowcrawler.dev, the Relay repo's pages.yml) serves it
+# at /extensions/ after checking the signature again; with RELAY_SITE_TOKEN
+# set, this asks the site to redeploy at once.
 name: publish
 
 on:
@@ -8,12 +11,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: publish
   cancel-in-progress: false
 
 env:
@@ -22,14 +23,12 @@ env:
   # The release tarball, checked against minisign's published key when pinned.
   MINISIGN_URL: https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-linux.tar.gz
   MINISIGN_SHA256: a6e6f0eb5affcd13b730fcd04acc0537c9260ef03eee0b510af2c35255c4273d
-  INDEX_URL: https://ashwinbelbase.com.np/relay-extensions/index.json
+  # The last published index (sequence and published versions).
+  PUBLISHED: https://raw.githubusercontent.com/shad0wcrawl3r/relay-extensions/index/index.json
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -49,7 +48,7 @@ jobs:
         run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
       - name: The next index
         run: |
-          curl -fsSL "$INDEX_URL" -o published.json || echo '{"seq":0,"plugins":[]}' > published.json
+          curl -fsSL "$PUBLISHED" -o published.json || echo '{"seq":0,"plugins":[]}' > published.json
           mkdir site
           relay/native/target/release/relay-index build plugins --previous published.json \
             --generated "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > site/index.json
@@ -65,9 +64,21 @@ jobs:
           printf '%s\n' "$INDEX_KEY_PASSWORD" | minisign -S -s "$RUNNER_TEMP/index.key" -x site/index.json.minisig -m site/index.json -t "relay plugin index $seq"
           rm -f "$RUNNER_TEMP/index.key"
           test -s site/index.json.minisig
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Push it to the index branch
+        run: |
+          cd site
+          git init -q -b index
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json index.json.minisig
+          git commit -q -m "Index $(jq .seq index.json)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" index
+      - name: Ask the Relay site to redeploy
+        env:
+          GH_TOKEN: ${{ secrets.RELAY_SITE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::RELAY_SITE_TOKEN isn't set: the site picks the index up at its next deploy (at most a few hours)."
+            exit 0
+          fi
+          gh workflow run pages.yml -R shad0wcrawl3r/relay --ref main

@@ -9,7 +9,8 @@ permissions:
 
 env:
   RELAY_REF: plugins/native
-  INDEX_URL: https://ashwinbelbase.com.np/relay-extensions/index.json
+  # The last published index (the publish workflow's `index` branch).
+  PUBLISHED: https://raw.githubusercontent.com/shad0wcrawl3r/relay-extensions/index/index.json
 
 jobs:
   entries:
@@ -26,7 +27,7 @@ jobs:
       - name: Build relay-index
         run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
       - name: The published index
-        run: curl -fsSL "$INDEX_URL" -o published.json || echo '{"seq":0,"plugins":[]}' > published.json
+        run: curl -fsSL "$PUBLISHED" -o published.json || echo '{"seq":0,"plugins":[]}' > published.json
       - name: Entries are valid and published versions unchanged
         run: relay/native/target/release/relay-index check plugins --previous published.json
       - name: Downloads match their hashes
