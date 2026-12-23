@@ -58,3 +58,13 @@ minisign -V -m index.json -x index.json.minisig -p relay-index.pub
   (`native/src/plugin_store.rs`, `INDEX_KEY`).
 - Pages: Settings → Pages → Source: GitHub Actions.
 - `RELAY_REF` in the workflows is the Relay branch the checks are built from.
+
+## Running the checks locally
+
+From a Relay checkout (`plugins/native` until it merges):
+
+```sh
+cargo build --release --manifest-path native/Cargo.toml -p relay-plugin --bin relay-index
+native/target/release/relay-index check <this repo>/plugins
+native/target/release/relay-index handshake ./your-plugin <this repo>/plugins/<id>/<version>.json
+```
