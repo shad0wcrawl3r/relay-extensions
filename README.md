@@ -34,14 +34,27 @@ The checks on every pull request:
   to change anything, add a new version.
 
 After merging, CI builds `index.json` with a sequence number one higher than the last, signs it
-with Relay's index key (minisign) and publishes both to GitHub Pages. Relay checks the
+with Relay's index key (minisign 2, SLH-DSA: a post-quantum signature) as `index.json.minisig`
+and publishes both to GitHub Pages. Relay checks the
 signature, refuses an index older than one it has seen, and checks each download's hash
 before installing and the installed file's before each launch.
 
+## Checking the index yourself
+
+With minisign 2:
+
+```sh
+curl -fsSLO https://shad0wcrawl3r.github.io/relay-extensions/index.json
+curl -fsSLO https://shad0wcrawl3r.github.io/relay-extensions/index.json.minisig
+minisign -V -m index.json -x index.json.minisig -p relay-index.pub
+```
+
+`relay-index.pub` here is the public key; the same key is built into Relay.
+
 ## Maintainers
 
-- Secrets: `INDEX_SECRET_KEY` (the minisign secret key file's contents) and, if the key has a
-  password, `INDEX_KEY_PASSWORD`. The public key is built into Relay
+- Secrets: `INDEX_SECRET_KEY`, the minisign secret key file's contents. The key has no password,
+  so `INDEX_KEY_PASSWORD` stays unset. The public key is built into Relay
   (`native/src/plugin_store.rs`, `INDEX_KEY`).
 - Pages: Settings → Pages → Source: GitHub Actions.
 - `RELAY_REF` in the workflows is the Relay branch the checks are built from.

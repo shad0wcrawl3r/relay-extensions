@@ -4,6 +4,7 @@ name: publish
 on:
   push:
     branches: [main]
+    paths: ["plugins/**/*.json"]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,10 @@ concurrency:
 
 env:
   RELAY_REF: plugins/native
+  # minisign 2 signs with SLH-DSA (post-quantum); Ubuntu's package is older.
+  # The release tarball, checked against minisign's published key when pinned.
+  MINISIGN_URL: https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-linux.tar.gz
+  MINISIGN_SHA256: a6e6f0eb5affcd13b730fcd04acc0537c9260ef03eee0b510af2c35255c4273d
   INDEX_URL: https://shad0wcrawl3r.github.io/relay-extensions/index.json
 
 jobs:
@@ -34,8 +39,12 @@ jobs:
           path: relay
       - name: Rust and minisign
         run: |
-          sudo apt-get update && sudo apt-get install -y minisign
           rustup update stable
+          curl -fsSL --proto '=https' "$MINISIGN_URL" -o "$RUNNER_TEMP/minisign.tar.gz"
+          echo "$MINISIGN_SHA256  $RUNNER_TEMP/minisign.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/minisign.tar.gz" -C "$RUNNER_TEMP"
+          sudo install -m 755 "$RUNNER_TEMP/minisign-linux/x86_64/minisign" /usr/local/bin/minisign
+          minisign -v
       - name: Build relay-index
         run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
       - name: The next index
@@ -53,7 +62,7 @@ jobs:
           umask 077
           printf '%s\n' "$INDEX_SECRET_KEY" > "$RUNNER_TEMP/index.key"
           seq=$(jq .seq site/index.json)
-          printf '%s\n' "$INDEX_KEY_PASSWORD" | minisign -S -s "$RUNNER_TEMP/index.key" -m site/index.json -t "relay plugin index $seq"
+          printf '%s\n' "$INDEX_KEY_PASSWORD" | minisign -S -s "$RUNNER_TEMP/index.key" -x site/index.json.minisig -m site/index.json -t "relay plugin index $seq"
           rm -f "$RUNNER_TEMP/index.key"
           test -s site/index.json.minisig
       - uses: actions/configure-pages@v6
