@@ -21,10 +21,8 @@ jobs:
           repository: shad0wcrawl3r/relay
           ref: ${{ env.RELAY_REF }}
           path: relay
-      - name: Install protoc and Rust
-        run: |
-          sudo apt-get update && sudo apt-get install -y protobuf-compiler
-          rustup update stable
+      - name: Rust
+        run: rustup update stable
       - name: Build relay-index
         run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
       - name: The published index
@@ -58,10 +56,8 @@ jobs:
           repository: shad0wcrawl3r/relay
           ref: ${{ env.RELAY_REF }}
           path: relay
-      - name: Install protoc and Rust
-        run: |
-          if [ "$RUNNER_OS" = macOS ]; then brew install protobuf; else sudo apt-get update && sudo apt-get install -y protobuf-compiler; fi
-          rustup update stable
+      - name: Rust
+        run: rustup update stable
       - name: Build relay-index
         run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
       - name: Each new entry answers the handshake

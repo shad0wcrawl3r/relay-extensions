@@ -32,9 +32,9 @@ jobs:
           repository: shad0wcrawl3r/relay
           ref: ${{ env.RELAY_REF }}
           path: relay
-      - name: Install protoc, Rust and minisign
+      - name: Rust and minisign
         run: |
-          sudo apt-get update && sudo apt-get install -y protobuf-compiler minisign
+          sudo apt-get update && sudo apt-get install -y minisign
           rustup update stable
       - name: Build relay-index
         run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
