@@ -44,8 +44,8 @@ before installing and the installed file's before each launch.
 With minisign 2:
 
 ```sh
-curl -fsSLO https://shad0wcrawl3r.github.io/relay-extensions/index.json
-curl -fsSLO https://shad0wcrawl3r.github.io/relay-extensions/index.json.minisig
+curl -fsSLO https://ashwinbelbase.com.np/relay-extensions/index.json
+curl -fsSLO https://ashwinbelbase.com.np/relay-extensions/index.json.minisig
 minisign -V -m index.json -x index.json.minisig -p relay-index.pub
 ```
 

@@ -22,7 +22,7 @@ env:
   # The release tarball, checked against minisign's published key when pinned.
   MINISIGN_URL: https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-linux.tar.gz
   MINISIGN_SHA256: a6e6f0eb5affcd13b730fcd04acc0537c9260ef03eee0b510af2c35255c4273d
-  INDEX_URL: https://shad0wcrawl3r.github.io/relay-extensions/index.json
+  INDEX_URL: https://ashwinbelbase.com.np/relay-extensions/index.json
 
 jobs:
   publish:

@@ -9,7 +9,7 @@ permissions:
 
 env:
   RELAY_REF: plugins/native
-  INDEX_URL: https://shad0wcrawl3r.github.io/relay-extensions/index.json
+  INDEX_URL: https://ashwinbelbase.com.np/relay-extensions/index.json
 
 jobs:
   entries:
