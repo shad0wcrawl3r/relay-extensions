@@ -1,0 +1,75 @@
+# Checks a pull request's entries (design/plugins.md §8.6, DI-4 and DI-5).
+name: check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  RELAY_REF: plugins/native
+  INDEX_URL: https://shad0wcrawl3r.github.io/relay-extensions/index.json
+
+jobs:
+  entries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: shad0wcrawl3r/relay
+          ref: ${{ env.RELAY_REF }}
+          path: relay
+      - name: Install protoc and Rust
+        run: |
+          sudo apt-get update && sudo apt-get install -y protobuf-compiler
+          rustup update stable
+      - name: Build relay-index
+        run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
+      - name: The published index
+        run: curl -fsSL "$INDEX_URL" -o published.json || echo '{"seq":0,"plugins":[]}' > published.json
+      - name: Entries are valid and published versions unchanged
+        run: relay/native/target/release/relay-index check plugins --previous published.json
+      - name: Downloads match their hashes
+        run: |
+          relay/native/target/release/relay-index urls plugins | while read -r sha url; do
+            got=$(curl -fsSL --proto '=https' "$url" | sha256sum | cut -d' ' -f1)
+            if [ "$got" != "$sha" ]; then echo "::error::$url is $got, the entry says $sha"; exit 1; fi
+            echo "ok $url"
+          done
+
+  handshake:
+    needs: entries
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            platform: darwin/arm64
+          - os: ubuntu-latest
+            platform: linux/amd64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: shad0wcrawl3r/relay
+          ref: ${{ env.RELAY_REF }}
+          path: relay
+      - name: Install protoc and Rust
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then brew install protobuf; else sudo apt-get update && sudo apt-get install -y protobuf-compiler; fi
+          rustup update stable
+      - name: Build relay-index
+        run: cargo build --release --manifest-path relay/native/Cargo.toml -p relay-plugin --bin relay-index
+      - name: Each new entry answers the handshake
+        run: |
+          base=${{ github.event.pull_request.base.sha }}
+          for entry in $(git diff --name-only --diff-filter=A "$base" HEAD -- 'plugins/*/*.json'); do
+            url=$(jq -r --arg p "${{ matrix.platform }}" '.downloads[$p].url // empty' "$entry")
+            [ -n "$url" ] || { echo "skip $entry: no ${{ matrix.platform }} download"; continue; }
+            curl -fsSL --proto '=https' "$url" -o plugin-bin && chmod +x plugin-bin
+            relay/native/target/release/relay-index handshake ./plugin-bin "$entry"
+          done
