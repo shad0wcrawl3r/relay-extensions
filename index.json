@@ -1,0 +1,741 @@
+{
+  "seq": 5,
+  "generated": "2026-12-24T05:57:12Z",
+  "plugins": [
+    {
+      "manifest": {
+        "id": "relay.calendar",
+        "name": "Calendar",
+        "publisher": "Relay",
+        "version": "0.1.0",
+        "min_relay": "0.0.0",
+        "exec": "relay-calendar",
+        "legacy_core": false,
+        "services": [
+          "CalendarService"
+        ],
+        "permissions": [
+          "calendar",
+          "vault",
+          "logs"
+        ],
+        "provides": [
+          "calendar-events"
+        ],
+        "requires": [],
+        "emits": [],
+        "listens": [],
+        "contributes": {
+          "sidebar": [],
+          "commands": [],
+          "keybindings": [],
+          "settings": [],
+          "views": []
+        }
+      },
+      "downloads": {
+        "darwin/arm64": {
+          "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.calendar-v0.1.0/relay-calendar-darwin-arm64",
+          "sha256": "7f8a5d92643b499e452c90e5293dc9cf9f699b79d55c28ae2dbef45e3682b139"
+        }
+      },
+      "closed_source": false,
+      "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/calendar"
+    },
+    {
+      "manifest": {
+        "id": "relay.discord",
+        "name": "Discord",
+        "publisher": "Relay",
+        "version": "0.1.0",
+        "min_relay": "0.1.4",
+        "exec": "relay-discord",
+        "legacy_core": false,
+        "services": [
+          "DiscordService"
+        ],
+        "permissions": [
+          "network",
+          "secrets",
+          "logs",
+          "notify"
+        ],
+        "provides": [],
+        "requires": [
+          {
+            "capability": "articles",
+            "optional": true
+          },
+          {
+            "capability": "plane-items",
+            "optional": true
+          }
+        ],
+        "emits": [],
+        "listens": [
+          "devto:published",
+          "devto:milestone"
+        ],
+        "contributes": {
+          "sidebar": [],
+          "commands": [
+            {
+              "id": "discord-status",
+              "title": "Discord: connection status",
+              "call": "DiscordService.Status"
+            }
+          ],
+          "keybindings": [],
+          "settings": [
+            {
+              "key": "app_id",
+              "title": "Application ID",
+              "kind": "string",
+              "choices": [],
+              "help": "From the Discord Developer Portal → your app → General Information."
+            },
+            {
+              "key": "bot_token",
+              "title": "Bot token",
+              "kind": "secret",
+              "choices": [],
+              "help": "Developer Portal → Bot → Reset Token. Kept in your keychain."
+            },
+            {
+              "key": "owners",
+              "title": "Who may use /relay",
+              "kind": "string",
+              "choices": [],
+              "help": "Discord user IDs, separated by commas (Settings → Advanced → Developer Mode, then right-click your name → Copy User ID). Nobody else gets an answer."
+            },
+            {
+              "key": "announce_channel",
+              "title": "Announce in channel",
+              "kind": "string",
+              "choices": [],
+              "help": "Optional: a channel ID where published articles are posted, with a link."
+            },
+            {
+              "key": "announce_on",
+              "title": "Announce",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Articles when published",
+                "Articles when published, and their views milestones"
+              ]
+            }
+          ],
+          "views": []
+        }
+      },
+      "downloads": {
+        "darwin/arm64": {
+          "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.discord-v0.1.0/relay-discord-darwin-arm64",
+          "sha256": "b9a099f2fd2d35e258585c1a860c6a96600594310ee6c6aa9c15ce0dcd3f5d47"
+        }
+      },
+      "closed_source": false,
+      "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/discord"
+    },
+    {
+      "manifest": {
+        "id": "relay.leakcheck",
+        "name": "Leak check",
+        "publisher": "Relay",
+        "version": "0.1.0",
+        "min_relay": "0.1.4",
+        "exec": "relay-leakcheck",
+        "legacy_core": false,
+        "services": [
+          "LeakCheckService"
+        ],
+        "permissions": [],
+        "provides": [],
+        "requires": [],
+        "emits": [],
+        "listens": [],
+        "contributes": {
+          "sidebar": [],
+          "commands": [],
+          "keybindings": [],
+          "settings": [],
+          "views": []
+        }
+      },
+      "downloads": {
+        "darwin/arm64": {
+          "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.leakcheck-v0.1.0/relay-leakcheck-darwin-arm64",
+          "sha256": "4b8816a67cb45f135128c825fd17aa05db233e54a865d8700a74da0ba64c588b"
+        }
+      },
+      "closed_source": false,
+      "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/leakcheck"
+    },
+    {
+      "manifest": {
+        "id": "relay.webhook",
+        "name": "Webhooks",
+        "publisher": "Relay",
+        "version": "0.1.0",
+        "min_relay": "0.1.4",
+        "exec": "relay-webhook",
+        "legacy_core": false,
+        "services": [
+          "WebhookService"
+        ],
+        "permissions": [
+          "network",
+          "secrets",
+          "logs",
+          "notify"
+        ],
+        "provides": [],
+        "requires": [],
+        "emits": [],
+        "listens": [
+          "devto:draft",
+          "devto:published",
+          "devto:milestone",
+          "buffer:failed"
+        ],
+        "contributes": {
+          "sidebar": [],
+          "commands": [
+            {
+              "id": "webhook-test",
+              "title": "Webhooks: send a test to each",
+              "call": "WebhookService.Test"
+            }
+          ],
+          "keybindings": [],
+          "settings": [
+            {
+              "key": "hook1_on",
+              "title": "Webhook 1: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook1_url",
+              "title": "Webhook 1: URL",
+              "kind": "secret",
+              "choices": [],
+              "help": "Kept in your keychain. https, or http to this computer or your local network."
+            },
+            {
+              "key": "hook1_format",
+              "title": "Webhook 1: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook1_template",
+              "title": "Webhook 1: template",
+              "kind": "string",
+              "choices": [],
+              "help": "Jinja-style, e.g. New post: {{ title }} {{ url }}. Fields: event, title, description, tags, series, url, id, canonicalUrl; Buffer: channel, error, postId. Empty sends the event as JSON."
+            },
+            {
+              "key": "hook1_header",
+              "title": "Webhook 1: extra header",
+              "kind": "secret",
+              "choices": [],
+              "help": "Optional, e.g. Authorization: Bearer …"
+            },
+            {
+              "key": "hook2_on",
+              "title": "Webhook 2: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook2_url",
+              "title": "Webhook 2: URL",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook2_format",
+              "title": "Webhook 2: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook2_template",
+              "title": "Webhook 2: template",
+              "kind": "string",
+              "choices": []
+            },
+            {
+              "key": "hook2_header",
+              "title": "Webhook 2: extra header",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook3_on",
+              "title": "Webhook 3: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook3_url",
+              "title": "Webhook 3: URL",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook3_format",
+              "title": "Webhook 3: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook3_template",
+              "title": "Webhook 3: template",
+              "kind": "string",
+              "choices": []
+            },
+            {
+              "key": "hook3_header",
+              "title": "Webhook 3: extra header",
+              "kind": "secret",
+              "choices": []
+            }
+          ],
+          "views": []
+        }
+      },
+      "downloads": {
+        "darwin/arm64": {
+          "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.webhook-v0.1.0/relay-webhook-darwin-arm64",
+          "sha256": "5bc3956d49b7793f561fb953d7564481d931bc68ab07a677d71de9a94f30ab07"
+        }
+      },
+      "closed_source": false,
+      "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/webhook"
+    },
+    {
+      "manifest": {
+        "id": "relay.webhook",
+        "name": "Webhooks",
+        "publisher": "Relay",
+        "version": "0.1.1",
+        "min_relay": "0.1.4",
+        "exec": "relay-webhook",
+        "legacy_core": false,
+        "services": [
+          "WebhookService"
+        ],
+        "permissions": [
+          "network",
+          "secrets",
+          "logs",
+          "notify"
+        ],
+        "provides": [],
+        "requires": [],
+        "emits": [],
+        "listens": [
+          "devto:draft",
+          "devto:published",
+          "devto:milestone",
+          "buffer:failed"
+        ],
+        "contributes": {
+          "sidebar": [],
+          "commands": [
+            {
+              "id": "webhook-test",
+              "title": "Webhooks: send a test to each",
+              "call": "WebhookService.Test"
+            }
+          ],
+          "keybindings": [],
+          "settings": [
+            {
+              "key": "hook1_on",
+              "title": "Webhook 1: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook1_url",
+              "title": "Webhook 1: URL",
+              "kind": "secret",
+              "choices": [],
+              "help": "Kept in your keychain. https, or http to this computer or your local network."
+            },
+            {
+              "key": "hook1_format",
+              "title": "Webhook 1: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook1_template",
+              "title": "Webhook 1: template",
+              "kind": "string",
+              "choices": [],
+              "help": "Jinja-style, e.g. New post: {{ title }} {{ url }}. Fields: event, title, description, tags, series, url, id, canonicalUrl; Buffer: channel, error, postId. Empty sends the event as JSON."
+            },
+            {
+              "key": "hook1_header",
+              "title": "Webhook 1: extra header",
+              "kind": "secret",
+              "choices": [],
+              "help": "Optional, e.g. Authorization: Bearer …"
+            },
+            {
+              "key": "hook2_on",
+              "title": "Webhook 2: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook2_url",
+              "title": "Webhook 2: URL",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook2_format",
+              "title": "Webhook 2: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook2_template",
+              "title": "Webhook 2: template",
+              "kind": "string",
+              "choices": []
+            },
+            {
+              "key": "hook2_header",
+              "title": "Webhook 2: extra header",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook3_on",
+              "title": "Webhook 3: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook3_url",
+              "title": "Webhook 3: URL",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook3_format",
+              "title": "Webhook 3: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook3_template",
+              "title": "Webhook 3: template",
+              "kind": "string",
+              "choices": []
+            },
+            {
+              "key": "hook3_header",
+              "title": "Webhook 3: extra header",
+              "kind": "secret",
+              "choices": []
+            }
+          ],
+          "views": [],
+          "settings_page": {
+            "title": "Webhooks"
+          }
+        }
+      },
+      "downloads": {
+        "darwin/arm64": {
+          "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.webhook-v0.1.1/relay-webhook-darwin-arm64",
+          "sha256": "561be92004f96f3fb9a2a0ea63c8cf3de0619893bd7b3d61cd49986861430a40"
+        }
+      },
+      "closed_source": false,
+      "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/webhook"
+    },
+    {
+      "manifest": {
+        "id": "relay.webhook",
+        "name": "Webhooks",
+        "publisher": "Relay",
+        "version": "0.1.2",
+        "min_relay": "0.1.4",
+        "exec": "relay-webhook",
+        "legacy_core": false,
+        "services": [
+          "WebhookService"
+        ],
+        "permissions": [
+          "network",
+          "secrets",
+          "logs",
+          "notify"
+        ],
+        "provides": [],
+        "requires": [],
+        "emits": [],
+        "listens": [
+          "devto:draft",
+          "devto:published",
+          "devto:milestone",
+          "buffer:failed"
+        ],
+        "contributes": {
+          "sidebar": [],
+          "commands": [
+            {
+              "id": "webhook-test",
+              "title": "Webhooks: send a test to each",
+              "call": "WebhookService.Test"
+            }
+          ],
+          "keybindings": [],
+          "settings": [
+            {
+              "key": "hook1_on",
+              "title": "Webhook 1: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook1_url",
+              "title": "Webhook 1: URL",
+              "kind": "secret",
+              "choices": [],
+              "help": "Kept in your keychain. https, or http to this computer or your local network."
+            },
+            {
+              "key": "hook1_format",
+              "title": "Webhook 1: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook1_template",
+              "title": "Webhook 1: template",
+              "kind": "string",
+              "choices": [],
+              "help": "Jinja-style, e.g. New post: {{ title }} {{ url }}. Fields: event, title, description, tags, series, url, id, canonicalUrl; Buffer: channel, error, postId. Empty sends the event as JSON."
+            },
+            {
+              "key": "hook1_header",
+              "title": "Webhook 1: extra header",
+              "kind": "secret",
+              "choices": [],
+              "help": "Optional, e.g. Authorization: Bearer …"
+            },
+            {
+              "key": "hook2_on",
+              "title": "Webhook 2: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook2_url",
+              "title": "Webhook 2: URL",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook2_format",
+              "title": "Webhook 2: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook2_template",
+              "title": "Webhook 2: template",
+              "kind": "string",
+              "choices": []
+            },
+            {
+              "key": "hook2_header",
+              "title": "Webhook 2: extra header",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook3_on",
+              "title": "Webhook 3: when",
+              "kind": "choice",
+              "default": "Off",
+              "choices": [
+                "Off",
+                "Article published",
+                "Draft sent to Dev.to",
+                "Article passed a views milestone",
+                "Buffer post failed"
+              ]
+            },
+            {
+              "key": "hook3_url",
+              "title": "Webhook 3: URL",
+              "kind": "secret",
+              "choices": []
+            },
+            {
+              "key": "hook3_format",
+              "title": "Webhook 3: format",
+              "kind": "choice",
+              "default": "JSON",
+              "choices": [
+                "Discord",
+                "Slack",
+                "JSON",
+                "Text",
+                "Form"
+              ]
+            },
+            {
+              "key": "hook3_template",
+              "title": "Webhook 3: template",
+              "kind": "string",
+              "choices": []
+            },
+            {
+              "key": "hook3_header",
+              "title": "Webhook 3: extra header",
+              "kind": "secret",
+              "choices": []
+            }
+          ],
+          "views": [],
+          "settings_page": {
+            "title": "Webhooks"
+          }
+        }
+      },
+      "downloads": {
+        "darwin/arm64": {
+          "url": "https://github.com/shad0wcrawl3r/relay-extensions/releases/download/relay.webhook-v0.1.2/relay-webhook-darwin-arm64",
+          "sha256": "b7324d2fd1564392d26b0644448467422aeb594925d06cc6ab2846b44c3ff3c8"
+        }
+      },
+      "closed_source": false,
+      "source": "https://github.com/shad0wcrawl3r/relay/tree/main/native/crates/webhook"
+    }
+  ]
+}
